@@ -1,16 +1,21 @@
-## Hi there 👋
+# Developer Asha
 
-<!--
-**ashadeveloperr/ashadeveloperr** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### Tech Stack
 
-Here are some ideas to get you started:
+![Unity 6](https://img.shields.io/badge/Unity%206-222222?style=flat&logo=unity&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat&logo=dotnet&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET%208-512BD4?style=flat&logo=dotnet&logoColor=white)
+![URP](https://img.shields.io/badge/Unity%20URP-333333?style=flat&logo=unity&logoColor=white)
+![Visual Studio](https://img.shields.io/badge/Visual%20Studio-5C2D91?style=flat&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### In Development
+
+- Whiteout2
+
+---
+
+### Development Activity
+
+[![GitHub contribution streak](https://streak-stats.demolab.com/?user=ashadeveloperr&theme=dark&hide_border=true)](https://github.com/ashadeveloperr)
