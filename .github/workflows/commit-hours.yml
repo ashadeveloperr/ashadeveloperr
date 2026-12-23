@@ -1,0 +1,38 @@
+name: Update commit-hour chart
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 15 * * *'
+  push:
+    paths:
+      - 'scripts/generate_commit_hours.py'
+      - '.github/workflows/commit-hours.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commit-hour-chart
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate public commit-hour chart
+        env:
+          PROFILE_OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/generate_commit_hours.py
+      - name: Commit chart only if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- commit-hours.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public commit-hour chart'
+            git push
+          fi
