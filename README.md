@@ -12,7 +12,17 @@
 
 ### In Development
 
-- Whiteout2
+<table>
+  <tr>
+    <td align="center" valign="middle" width="220">
+      <img src="images/project-preview.png" width="180" alt="Whiteout2 project illustration" />
+    </td>
+    <td valign="middle">
+      <h4>Whiteout2</h4>
+      <p>Narrative-driven tactical RPG × Visual Novel</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
