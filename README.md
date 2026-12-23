@@ -10,18 +10,10 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
 
-### In Development
-
-<p align="center">
-  <img src="images/whiteout2-card.svg" width="100%" alt="Whiteout2 — Narrative-driven tactical RPG × Visual Novel" />
-</p>
-
----
-
 ### Development Activity
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=ashadeveloperr&amp;theme=dark&amp;hide_border=true" width="70%" alt="GitHub contribution streak" />
+  <img src="https://streak-stats.demolab.com/?user=ashadeveloperr&amp;theme=dark&amp;hide_border=false&amp;border=455567&amp;border_radius=10&amp;background=101722&amp;ring=96bad7&amp;fire=96bad7&amp;currStreakLabel=96bad7" width="55%" alt="GitHub contribution streak" /><img src="images/project-whiteout-card.svg" width="44%" alt="Project Whiteout — In Development — Narrative-driven tactical RPG × Visual Novel" />
 </p>
 
 <p align="center">
