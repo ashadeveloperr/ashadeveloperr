@@ -33,6 +33,7 @@ jobs:
           PROFILE_ACTIVITY_READ_TOKEN: ${{ secrets.PROFILE_ACTIVITY_READ_TOKEN }}
         run: python3 scripts/generate_commit_hours.py
       - name: Generate responsive public contribution cards
+        continue-on-error: true # Preserve prior cards if the public service is unavailable.
         run: python3 scripts/generate_activity_cards.py
       - name: Commit chart and cards only if changed
         run: |
