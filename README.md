@@ -13,8 +13,10 @@
 ### Development Activity
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=ashadeveloperr&amp;theme=dark&amp;hide_border=false&amp;border=455567&amp;border_radius=10&amp;background=101722&amp;ring=96bad7&amp;fire=96bad7&amp;currStreakLabel=96bad7" width="440" alt="GitHub contribution streak" />
-  <img src="images/project-whiteout-card.svg" width="350" alt="Project Whiteout — In Development — Narrative-driven tactical RPG × Visual Novel" />
+  <picture>
+    <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/ashadeveloperr/ashadeveloperr/main/images/activity-mobile.svg" />
+    <img src="images/activity-desktop.svg" width="100%" alt="GitHub contribution streak and Project Whiteout — In Development, Narrative-driven tactical RPG × Visual Novel" />
+  </picture>
 </p>
 
 <p align="center">
