@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 OWNER = os.environ.get("PROFILE_OWNER", "ashadeveloperr")
 KST = timezone(timedelta(hours=9))
@@ -14,6 +14,15 @@ SINCE = (NOW - timedelta(days=180)).isoformat(timespec="seconds")
 PUBLIC_TOKEN = os.environ.get("GH_TOKEN", "")
 PRIVATE_TOKEN = os.environ.get("PROFILE_ACTIVITY_READ_TOKEN", "")
 BASE = "https://api.github.com"
+
+class GitHubOnlyRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if target.scheme != "https" or target.netloc != "api.github.com":
+            raise RuntimeError("Unexpected API redirect origin")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+OPENER = build_opener(GitHubOnlyRedirect())
 
 def pages(path, parameters, token="", public_only=False):
     url = BASE + path + "?" + urlencode(parameters)
@@ -27,13 +36,13 @@ def pages(path, parameters, token="", public_only=False):
         if token:
             headers["Authorization"] = "Bearer " + token
         try:
-            response = urlopen(Request(url, headers=headers), timeout=30)
+            response = OPENER.open(Request(url, headers=headers), timeout=30)
         except HTTPError as error:
             if error.code == 409:  # Empty repository.
                 return
             if error.code == 403 and token and public_only:
                 headers.pop("Authorization", None)
-                response = urlopen(Request(url, headers=headers), timeout=30)
+                response = OPENER.open(Request(url, headers=headers), timeout=30)
             else:
                 raise
         with response:
