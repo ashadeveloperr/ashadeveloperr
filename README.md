@@ -12,17 +12,9 @@
 
 ### In Development
 
-<table>
-  <tr>
-    <td align="center" valign="middle" width="220">
-      <img src="images/project-preview.png" width="180" alt="Whiteout2 project illustration" />
-    </td>
-    <td valign="middle">
-      <h4>Whiteout2</h4>
-      <p>Narrative-driven tactical RPG × Visual Novel</p>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="images/whiteout2-card.svg" width="100%" alt="Whiteout2 — Narrative-driven tactical RPG × Visual Novel" />
+</p>
 
 ---
 
@@ -33,5 +25,5 @@
 </p>
 
 <p align="center">
-  <img src="commit-hours.svg" width="100%" alt="Public commits by hour in KST, last 180 days" />
+  <img src="commit-hours.svg" width="100%" alt="Commits by hour in KST, last 180 days" />
 </p>

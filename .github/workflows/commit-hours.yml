@@ -22,10 +22,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Generate public commit-hour chart
+      - name: Generate aggregate commit-hour chart
         env:
           PROFILE_OWNER: ${{ github.repository_owner }}
           GH_TOKEN: ${{ github.token }}
+          PROFILE_ACTIVITY_READ_TOKEN: ${{ secrets.PROFILE_ACTIVITY_READ_TOKEN }}
         run: python3 scripts/generate_commit_hours.py
       - name: Commit chart only if changed
         run: |
@@ -33,6 +34,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- commit-hours.svg
           if ! git diff --cached --quiet; then
-            git commit -m 'Refresh public commit-hour chart'
+            git commit -m 'Refresh aggregate commit-hour chart'
             git push
           fi
