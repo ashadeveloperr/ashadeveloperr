@@ -37,7 +37,7 @@
     <text x="47" y="28" fill="#9db8ce" font-size="12.5" font-weight="600" letter-spacing=".35">In Development</text>
     <text x="21" y="63" fill="#eaf1f7" font-size="23" font-weight="400">Project</text>
     <text x="19" y="100" fill="#f6f8fa" font-size="39" font-weight="700" letter-spacing="-1.25">Whiteout</text>
-    <g fill="#c4d1dd" font-size="14.5" font-weight="400"><text x="22" y="135">Narrative-driven</text><text x="22" y="156">tactical RPG</text><text x="22" y="177">× Visual Novel</text></g>
+    <g fill="#c4d1dd" font-size="14.5" font-weight="400"><text x="22" y="135">Narrative-driven</text><text x="22" y="156">tactical RPG × Visual Novel</text></g>
   </g>
 </g>
 <rect x=".75" y=".75" width="398.5" height="196.5" rx="10" fill="none" stroke="#647b91" stroke-opacity=".58" stroke-width="1.5" />
