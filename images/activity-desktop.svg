@@ -3,9 +3,9 @@
 <g font-family="Segoe UI, Arial, Helvetica, sans-serif" text-anchor="middle">
 <path d="M166 29V169 M334 29V169" stroke="#758390" stroke-opacity=".65"/>
 <g font-size="30" font-weight="700" fill="#f3f6fa">
-<text x="83" y="88">4,641</text>
+<text x="83" y="88">4,671</text>
 <text x="417" y="88">38</text>
-<text x="250" y="87">4</text>
+<text x="250" y="87">5</text>
 </g>
 <circle cx="250" cy="76" r="43" fill="none" stroke="#96bad7" stroke-width="5"/>
 <circle cx="250" cy="33" r="10" fill="#101722"/>
@@ -18,7 +18,7 @@
 <g font-size="12.5" fill="#9eabb9">
 <text x="83" y="151">Apr 28 – Present</text>
 <text x="417" y="151">Nov 11 – Dec 18</text>
-<text x="250" y="163">Dec 20 – Dec 23</text>
+<text x="250" y="163">Dec 20 – Dec 24</text>
 </g>
 </g></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="396" height="196.4" viewBox="0 0 400 198" role="img" aria-labelledby="title desc" x="504" y="0" preserveAspectRatio="none">
 <title id="title">Project Whiteout</title><desc id="desc">In Development — Narrative-driven tactical RPG × Visual Novel</desc>
