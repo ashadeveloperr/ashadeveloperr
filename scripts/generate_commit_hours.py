@@ -1,0 +1,93 @@
+"""Render the account's public default-branch commits by author hour (KST)."""
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+OWNER = os.environ.get("PROFILE_OWNER", "ashadeveloperr")
+KST = timezone(timedelta(hours=9))
+NOW = datetime.now(timezone.utc)
+SINCE = (NOW - timedelta(days=180)).isoformat(timespec="seconds")
+TOKEN = os.environ.get("GH_TOKEN", "")
+BASE = "https://api.github.com"
+
+def pages(path, parameters):
+    url = BASE + path + "?" + urlencode(parameters)
+    while url:
+        headers = {"Accept": "application/vnd.github+json",
+                   "X-GitHub-Api-Version": "2022-11-28",
+                   "User-Agent": "profile-commit-hours"}
+        if TOKEN:
+            headers["Authorization"] = "Bearer " + TOKEN
+        try:
+            response = urlopen(Request(url, headers=headers), timeout=30)
+        except HTTPError as error:
+            if error.code == 409:  # Empty repository.
+                return
+            if error.code == 403 and TOKEN:
+                headers.pop("Authorization", None)
+                response = urlopen(Request(url, headers=headers), timeout=30)
+            else:
+                raise
+        with response:
+            data = json.load(response)
+            if not isinstance(data, list):
+                raise RuntimeError("Expected a paginated list")
+            yield from data
+            url = next((link.split(";")[0].strip()[1:-1]
+                        for link in response.headers.get("Link", "").split(",")
+                        if 'rel="next"' in link), None)
+
+def collect():
+    counts = [0] * 24
+    seen = set()
+    for repo in pages(f"/users/{OWNER}/repos", {"type":"owner", "per_page":100}):
+        if repo["private"] or repo["name"].lower() == OWNER.lower():
+            continue
+        for entry in pages(f'/repos/{repo["full_name"]}/commits',
+                           {"author":OWNER, "since":SINCE, "per_page":100}):
+            sha = entry["sha"]
+            if sha in seen:
+                continue
+            seen.add(sha)
+            stamp = datetime.fromisoformat(entry["commit"]["author"]["date"].replace("Z", "+00:00"))
+            if NOW - timedelta(days=180) <= stamp <= NOW:
+                counts[stamp.astimezone(KST).hour] += 1
+    return counts
+
+def render(counts):
+    width, height = 900, 320
+    left, right, top, bottom = 65, 875, 70, 250
+    peak = max(max(counts), 1)
+    # Choose legible integer ticks and a consistent chart width.
+    rough = max(1, (peak + 3) // 4)
+    power = 10 ** (len(str(rough)) - 1)
+    step = next((power * n for n in (1, 2, 5, 10) if power * n >= rough))
+    upper = step * ((peak + step - 1) // step)
+    slot = (right - left) / 24
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
+           '<title>Public commits by hour (KST, last 180 days)</title>',
+           '<rect width="900" height="320" rx="12" fill="#161b22" stroke="#30363d"/>',
+           '<g font-family="Arial, Helvetica, sans-serif">',
+           '<text x="24" y="31" fill="#e6edf3" font-size="19" font-weight="bold">Public commits by hour</text>',
+           f'<text x="24" y="51" fill="#8b949e" font-size="12">Last 180 days · KST · {sum(counts):,} commits</text>']
+    for tick in range(0, upper + 1, step):
+        y = bottom - (bottom - top) * tick / upper
+        svg.append(f'<line x1="{left}" y1="{y:.2f}" x2="{right}" y2="{y:.2f}" stroke="#30363d" stroke-dasharray="3 4"/>')
+        svg.append(f'<text x="{left-10}" y="{y+4:.2f}" text-anchor="end" fill="#8b949e" font-size="11">{tick}</text>')
+    for hour, count in enumerate(counts):
+        x = left + slot * hour
+        h = (bottom-top)*count/upper
+        color = "#58a6ff" if count == peak else "#388bfd"
+        if count:
+            svg.append(f'<rect x="{x+4:.2f}" y="{bottom-h:.2f}" width="{slot-8:.2f}" height="{h:.2f}" rx="2" fill="{color}"><title>{hour:02d}:00 KST: {count} commits</title></rect>')
+        svg.append(f'<text x="{x+slot/2:.2f}" y="{bottom+19}" text-anchor="middle" fill="#8b949e" font-size="11">{hour:02d}</text>')
+    svg.extend(['<text x="470" y="295" text-anchor="middle" fill="#8b949e" font-size="12">Hour of day (KST)</text>',
+                '</g></svg>'])
+    return "\n".join(svg) + "\n"
+
+if __name__ == "__main__":
+    Path("commit-hours.svg").write_text(render(collect()), encoding="utf-8")
