@@ -17,5 +17,5 @@
 </p>
 
 <p align="center">
-  <img src="commit-hours.svg?aggregate=1" width="100%" alt="Commits by hour in KST, last 180 days" />
+  <img src="activity-hours.svg" width="100%" alt="Commits by hour in KST, last 180 days" />
 </p>

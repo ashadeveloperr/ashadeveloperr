@@ -113,7 +113,7 @@ def render(counts, includes_private=False):
 if __name__ == "__main__":
     try:
         counts, includes_private = collect()
-        Path("commit-hours.svg").write_text(render(counts, includes_private), encoding="utf-8")
+        Path("activity-hours.svg").write_text(render(counts, includes_private), encoding="utf-8")
     except Exception:
         # Public workflow logs must not expose private repository names, API
         # response bodies, commit metadata, request URLs, or credentials.
